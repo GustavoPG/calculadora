@@ -29,8 +29,8 @@ function calculate(a, b, operator) {
 
 function formatValue(value) {
   if (Number.isNaN(value) || !Number.isFinite(value)) return 'Error'
-  const rounded = Number(Math.round(value + 'e12') + 'e-12')
-  return String(rounded).slice(0, 16)
+  const str = String(parseFloat(value.toPrecision(12)))
+  return str.length > 16 ? String(parseFloat(value.toPrecision(9))) : str
 }
 
 function formatDisplay(valStr) {
